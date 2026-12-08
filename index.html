@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Udyam loan-scheme matcher · Open MSME</title>
+  <meta name="description" content="Answer three short steps and see which Government credit scheme fits your business — MUDRA, CGTMSE, PMEGP or Stand-Up India — with limits, subsidy, collateral rules and a document checklist. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Udyam loan-scheme matcher · Open MSME">
+  <meta property="og:description" content="Which Government loan scheme fits you? MUDRA, CGTMSE, PMEGP and Stand-Up India ranked for your case, with subsidy, collateral rules and the documents to carry.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">loan-scheme matcher</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Finance · India</div>
+        <h1>Udyam loan-scheme matcher</h1>
+        <p class="lede">Three short steps: your business, the loan, and you. Get the Government credit schemes that fit, ranked, with the limit, the subsidy, the collateral rule and the papers to carry to the bank. No agent needed.</p>
+        <div class="who">
+          <span class="pill">Micro entrepreneurs &amp; first-time borrowers</span>
+          <span class="pill reg">MUDRA</span>
+          <span class="pill reg">CGTMSE</span>
+          <span class="pill reg">PMEGP</span>
+          <span class="pill reg">Stand-Up India</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card wizard" aria-labelledby="wiz-h">
+          <h2 id="wiz-h">Your case</h2>
+          <ol class="wsteps" aria-label="Steps">
+            <li><button type="button" data-go="1">1 · Business</button></li>
+            <li><button type="button" data-go="2">2 · Loan</button></li>
+            <li><button type="button" data-go="3">3 · You</button></li>
+          </ol>
+
+          <div class="step" data-step="1">
+            <h3 tabindex="-1">Step 1 of 3 — your business</h3>
+            <div class="field">
+              <label id="udyam-l">Udyam category <span class="hint">as on your Udyam certificate</span></label>
+              <div class="seg" role="group" aria-labelledby="udyam-l">
+                <button type="button" data-q="udyam" data-v="micro">Micro</button>
+                <button type="button" data-q="udyam" data-v="small">Small</button>
+                <button type="button" data-q="udyam" data-v="medium">Medium</button>
+                <button type="button" data-q="udyam" data-v="none">Not registered yet</button>
+              </div>
+            </div>
+            <div class="field">
+              <label id="stage-l">The unit is</label>
+              <div class="seg" role="group" aria-labelledby="stage-l">
+                <button type="button" data-q="stage" data-v="new">New — not started yet</button>
+                <button type="button" data-q="stage" data-v="existing">Already running</button>
+              </div>
+            </div>
+            <div class="field">
+              <label id="sector-l">Sector</label>
+              <div class="seg" role="group" aria-labelledby="sector-l">
+                <button type="button" data-q="sector" data-v="manufacturing">Manufacturing</button>
+                <button type="button" data-q="sector" data-v="services">Services</button>
+                <button type="button" data-q="sector" data-v="trading">Trading / shop</button>
+                <button type="button" data-q="sector" data-v="allied">Allied to farming</button>
+                <button type="button" data-q="sector" data-v="farming">Crop farming</button>
+              </div>
+              <p class="fine">Allied to farming means dairy, poultry, fishery, beekeeping, food processing and the like.</p>
+            </div>
+          </div>
+
+          <div class="step" data-step="2" hidden>
+            <h3 tabindex="-1">Step 2 of 3 — the loan</h3>
+            <div class="field">
+              <label id="purpose-l">What is the loan for?</label>
+              <div class="seg" role="group" aria-labelledby="purpose-l">
+                <button type="button" data-q="purpose" data-v="assets">Machinery, equipment or fit-out</button>
+                <button type="button" data-q="purpose" data-v="wc">Working capital</button>
+                <button type="button" data-q="purpose" data-v="both">Both</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="loan">Loan you need</label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="loan" data-k="loan" autocomplete="off" aria-describedby="loan-e"></div>
+              <p class="fine" id="loan-e" data-echo="loan"></p>
+            </div>
+            <div class="field">
+              <label for="projectCost">Total project cost <span class="hint">optional — loan plus your own money</span></label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="projectCost" data-k="projectCost" autocomplete="off" aria-describedby="cost-e"></div>
+              <p class="fine" id="cost-e" data-echo="projectCost"></p>
+            </div>
+          </div>
+
+          <div class="step" data-step="3" hidden>
+            <h3 tabindex="-1">Step 3 of 3 — about you</h3>
+            <div class="field">
+              <label id="area-l">Where will the unit be? <span class="hint">sets the PMEGP subsidy rate</span></label>
+              <div class="seg" role="group" aria-labelledby="area-l">
+                <button type="button" data-q="area" data-v="urban">Urban</button>
+                <button type="button" data-q="area" data-v="rural">Rural</button>
+              </div>
+            </div>
+            <fieldset class="field checks">
+              <legend>Tick what applies to the owner</legend>
+              <label><input type="checkbox" data-c="woman"> Woman entrepreneur</label>
+              <label><input type="checkbox" data-c="scst"> Scheduled Caste or Scheduled Tribe</label>
+              <label><input type="checkbox" data-c="otherSpecial"> Other PMEGP special category <span class="hint">OBC, minority, ex-serviceman, differently-abled, transgender, or a unit in the North-East, a hill or border area or an aspirational district</span></label>
+              <label><input type="checkbox" data-c="class8"> Passed class VIII or higher</label>
+              <label><input type="checkbox" data-c="tarunRepaid"> Repaid an earlier MUDRA Tarun loan in full</label>
+            </fieldset>
+          </div>
+
+          <p class="fine err" id="step-err" role="alert"></p>
+          <div class="btnrow wnav">
+            <button class="btn ghost" id="back" type="button">Back</button>
+            <button class="btn primary" id="next" type="button">Next</button>
+          </div>
+        </section>
+
+        <section class="card sticky" aria-live="polite">
+          <h2>Best match</h2>
+          <div class="result-primary">
+            <div class="k" id="best-k">Answer the three steps</div>
+            <div class="v" id="best">—</div>
+            <div class="sub" id="best-sub">Or try the example to see how it reads.</div>
+          </div>
+          <div id="errors" class="note" hidden></div>
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Loan you need</td><td class="num" id="r-loan">—</td></tr>
+              <tr><td>Project cost <span class="hint" id="r-cost-n"></span></td><td class="num" id="r-cost">—</td></tr>
+              <tr><td>MUDRA band</td><td class="num" id="r-tier">—</td></tr>
+              <tr><td>PMEGP subsidy</td><td class="num" id="r-subsidy">—</td></tr>
+              <tr class="total"><td>Schemes: eligible / to confirm</td><td class="num" id="r-count">—</td></tr>
+            </tbody>
+          </table>
+          <div class="btnrow">
+            <button class="btn ghost" id="example" type="button">Try an example</button>
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="reset" type="button">Start over</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="results" hidden>
+        <section class="card">
+          <h2 id="ranked-h" tabindex="-1">Schemes ranked for your case</h2>
+          <p class="fine legend"><span class="st eligible">Eligible</span> fits on what you told us · <span class="st confirm">Confirm</span> fits, but check the point marked “?” · <span class="st no">Not a fit</span> ruled out, with the reason</p>
+          <p class="fine">Order: eligible schemes first, then the larger subsidy, then no-collateral, then this fixed order — PMEGP, MUDRA, Stand-Up India, CGTMSE.</p>
+          <div id="schemes"></div>
+        </section>
+
+        <section class="card">
+          <h2>Document checklist</h2>
+          <p class="fine">One list for every scheme still in play. These are the usual papers; your lender's own list is final. Tick them off as you collect them.</p>
+          <p class="note" id="udyam-todo" hidden>You are not on Udyam yet. Register first on the Udyam Registration portal — it is free and done online with Aadhaar and PAN. Lenders use it to book your loan as MSME credit.</p>
+          <ul id="checklist" class="docs"></ul>
+        </section>
+      </div>
+
+      <section class="card">
+        <details class="assumptions params">
+          <summary>Scheme limits and rates <span class="hint">check current rules — edit if they have changed</span></summary>
+          <p>Money is in ₹ lakh (0.5 = ₹50,000; 1000 = ₹10 crore). Rates are in per cent. Changes are saved in this browser only.</p>
+          <div id="params"></div>
+          <div class="btnrow"><button class="btn ghost" id="params-reset" type="button">Restore default limits</button></div>
+        </details>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Each scheme is a short list of conditions. The tool tests your answers against every condition and shows each one with a tick, a cross or a question mark, so you can see exactly why a scheme fits or not. A question mark means the tool cannot see that condition and you must confirm it with the bank or the scheme office.</p>
+        <p><strong>MUDRA (PMMY)</strong> is a collateral-free loan for micro units, sized in bands: Shishu, Kishore, Tarun and Tarun Plus. <strong>CGTMSE</strong> is not a loan; it is a guarantee the bank takes on your loan so that it need not ask you for collateral. <strong>PMEGP</strong> is a loan for a <em>new</em> unit that comes with a Government subsidy; the tool works out the subsidy, your own contribution and what is left to repay. <strong>Stand-Up India</strong> is a larger loan for a first-time unit owned by an SC, ST or woman entrepreneur.</p>
+        <p>Schemes can be combined. A PMEGP or ordinary bank loan above the RBI collateral-free limit can sit under CGTMSE cover, so “Eligible” on two schemes is often one loan, not two.</p>
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>Every limit and rate is editable under <em>Scheme limits and rates</em>, because the Government revises them. Defaults: MUDRA bands of ₹50,000, ₹5 lakh, ₹10 lakh and ₹20 lakh; CGTMSE guarantee ceiling ₹10 crore (it was ₹5 crore until 31 March 2025); RBI collateral-free limit for micro and small enterprise loans ₹10 lakh; PMEGP project cost up to ₹50 lakh (manufacturing) or ₹20 lakh (service), subsidy 15% / 25% (general, urban / rural) and 25% / 35% (special category), own contribution 10% / 5%; Stand-Up India ₹10 lakh to ₹1 crore, up to 85% of project cost.</p>
+          <p>If you leave the project cost blank, it is taken as equal to the loan. For PMEGP, trading and farm-linked units are worked at the service ceiling. PMEGP subsidy and own contribution are worked on the project cost up to the scheme maximum; anything above it is ordinary bank finance.</p>
+          <p>Stand-Up India is never shown as better than “Confirm”: the scheme was notified up to 31 March 2025, and the Union Budget 2025-26 announced a newer scheme for first-time women, SC and ST entrepreneurs. Ask the bank which one it is sanctioning under.</p>
+          <p>Amounts are held as whole paise and compared exactly; limits are inclusive (a loan of exactly ₹10 lakh is in the Tarun band). Nothing you type leaves this browser; your answers are saved only in this browser's local storage.</p>
+        </details>
+        <div class="note">A guide to which door to knock on, not a sanction and not financial advice. The lender decides on your credit record and project. No agent can guarantee you a Government loan. You can apply yourself, at the bank or on the scheme's own portal.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a> · <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/udyam-loan-scheme-matcher">Source</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/matcher.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

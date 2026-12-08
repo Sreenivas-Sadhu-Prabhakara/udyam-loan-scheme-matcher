@@ -1,0 +1,6 @@
+{
+  "name": "udyam-loan-scheme-matcher",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

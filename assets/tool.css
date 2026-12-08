@@ -1,0 +1,66 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.fine { font-size:.8rem; color:var(--ink-3); margin:4px 0 0; min-height:1em; }
+.fine.err, #errors { color:var(--bad); }
+.card + .card, #results > .card, #results + .card { margin-top:22px; }
+#results { margin-top:-6px; }
+
+/* wizard */
+.wsteps { list-style:none; display:flex; gap:6px; padding:0; margin:0 0 16px; }
+.wsteps li { flex:1; }
+.wsteps button { width:100%; font:inherit; font-size:.8rem; font-weight:600; cursor:pointer; padding:8px 6px; border:none; border-bottom:3px solid var(--line-2); background:none; color:var(--ink-3); }
+.wsteps button[aria-current=step] { color:var(--ink); border-bottom-color:var(--tool); }
+.wsteps button:focus-visible, .seg button:focus-visible, .btn:focus-visible { outline:2px solid var(--tool); outline-offset:2px; }
+.step h3 { font-size:.95rem; margin:0 0 14px; color:var(--ink-2); }
+.step h3:focus { outline:none; }
+.seg button { min-height:40px; }
+fieldset.checks { border:none; padding:0; display:grid; gap:10px; }
+fieldset.checks legend { font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:8px; padding:0; }
+.checks label, .docs label { font-size:.9rem; color:var(--ink); display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:start; cursor:pointer; }
+.checks label > span, .docs label > span { grid-column:2; }
+.checks input, .docs input { width:18px; height:18px; margin:3px 0 0; accent-color:var(--tool); }
+.wnav { justify-content:space-between; }
+.wnav .btn[disabled] { opacity:.4; cursor:default; }
+
+/* ranked schemes */
+.legend { margin:-6px 0 4px; }
+.st { display:inline-block; font-family:var(--mono); font-size:.72rem; font-weight:700; padding:3px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; height:fit-content; }
+.st.eligible { color:var(--ok); }
+.st.confirm { color:var(--warn); }
+.st.no { color:var(--ink-3); }
+.scheme { padding:18px 0; border-bottom:1px solid var(--line); }
+.scheme:last-child { border-bottom:none; padding-bottom:0; }
+.scheme > header { display:grid; grid-template-columns:34px 1fr auto; gap:12px; align-items:start; }
+.rk { width:30px; height:30px; border-radius:8px; background:var(--tool); color:#fff; font-family:var(--mono); font-weight:700; font-size:.9rem; display:flex; align-items:center; justify-content:center; }
+.scheme.no .rk { background:var(--surface-2); color:var(--ink-3); }
+.scheme h3 { margin:2px 0 2px; font-size:1rem; }
+.scheme.no h3 { color:var(--ink-3); }
+.what { margin:0; font-size:.86rem; color:var(--ink-2); }
+.facts, .conds { margin:12px 0 0 46px; }
+.facts > div { display:grid; grid-template-columns:150px 1fr; gap:12px; padding:7px 0; border-top:1px solid var(--line); font-size:.88rem; }
+.facts dt { font-weight:600; color:var(--ink-2); }
+.facts dd { margin:0; color:var(--ink); }
+.conds { list-style:none; padding:0; font-size:.86rem; color:var(--ink-2); }
+.conds li { display:grid; grid-template-columns:20px 1fr; gap:6px; padding:3px 0; }
+.conds .mk { font-family:var(--mono); font-weight:700; }
+.conds .ok .mk { color:var(--ok); }
+.conds .bad .mk { color:var(--bad); }
+.conds .ask .mk { color:var(--warn); }
+@media (max-width:560px){ .facts, .conds { margin-left:0; } .facts > div { grid-template-columns:1fr; gap:2px; } }
+
+/* checklist */
+.docs { list-style:none; margin:10px 0 0; padding:0; }
+.docs li { padding:9px 0; border-bottom:1px solid var(--line); }
+.docs li:last-child { border-bottom:none; }
+.docs .for { display:block; font-family:var(--mono); font-size:.72rem; color:var(--tool-text); margin-top:2px; }
+
+/* parameters */
+.params h3 { font-size:.85rem; margin:16px 0 8px; color:var(--ink-2); }
+.pgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px 12px; }
+.pgrid .field { margin:0; }
+.pgrid input { padding:8px 10px; text-align:right; font-family:var(--mono); }
+
+@media print { .wizard, .params, .legend, .card:has(.params) { display:none; } #results > .card { margin-top:12px; } .scheme { break-inside:avoid; } }
+#ranked-h { scroll-margin-top:70px; }
+#ranked-h:focus { outline:none; }
+.checks label { font-weight:400; margin:0; }
+@media (max-width:560px){ .scheme > header { grid-template-columns:34px 1fr; } .scheme > header .st { grid-column:2; justify-self:start; } }
