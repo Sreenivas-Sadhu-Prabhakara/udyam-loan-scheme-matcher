@@ -147,6 +147,9 @@
       document.querySelector('[data-echo="' + k + '"]').textContent = p === null ? "Not a number" : (p > 0n ? "= " + M.formatScale(p) : "");
     });
     showStep();
+    var stale = M.rbiOutdated(params());
+    text("stale-t", stale);
+    $("stale").hidden = !stale;
 
     var box = $("errors"), res = $("results");
     if (!state.done) { box.hidden = true; res.hidden = true; return; }
@@ -235,6 +238,9 @@
   $("example").addEventListener("click", function () { var p = state.p; state = example(); state.p = p; fill(); save(); render(); });
   $("reset").addEventListener("click", function () { var p = state.p; state = defaults(); state.p = p; text("step-err", ""); fill(); save(); render(); });
   $("params-reset").addEventListener("click", function () { state.p = defaultParams(); fill(); save(); render(); });
+  $("stale-fix").addEventListener("click", function () {
+    state.p.rbiCollateralFree = defaultParams().rbiCollateralFree; fill(); save(); render(); $("wiz-h").focus();
+  });
   $("print").addEventListener("click", function () { window.print(); });
 
   fill();

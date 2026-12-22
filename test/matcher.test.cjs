@@ -137,7 +137,31 @@ test("PMEGP: class VIII is needed only above the threshold", () => {
 
 test("PMEGP: collateral-free only within the RBI limit", () => {
   assert.equal(M.pmegp(q({}), D).collateralFree, true);
-  assert.equal(M.pmegp(q({ loan: lakh("11"), projectCost: lakh("12") }), D).collateralFree, false);
+  assert.equal(M.pmegp(q({ loan: lakh("11"), projectCost: lakh("12") }), D).collateralFree, true); // was false at ₹10 lakh
+  assert.equal(M.pmegp(q({ loan: lakh("19"), projectCost: lakh("20") }), D).collateralFree, true);
+  assert.equal(M.pmegp(q({ loan: lakh("19"), projectCost: lakh("20") + 1n }), D).collateralFree, false);
+});
+
+const fact = (r, k) => r.facts.find((f) => f.k === k).v;
+
+test("RBI limit: ₹20 lakh from 1 April 2026, ₹10 lakh for loans sanctioned earlier", () => {
+  assert.equal(D.rbiCollateralFree, lakh("20"));
+  const loan = (l, P) => fact(M.cgtmse(q({ loan: l, projectCost: 0n }), P), "Collateral");
+  assert.match(loan(lakh("20"), D), /up to ₹20 lakh, for loans sanctioned or renewed on or after 1 April 2026/);
+  assert.doesNotMatch(loan(lakh("20") + 1n, D), /RBI/);
+  const old = Object.assign({}, D, { rbiCollateralFree: lakh("10") });
+  assert.match(loan(lakh("10"), old), /up to ₹10 lakh, for loans sanctioned before 1 April 2026 and not renewed since/);
+  assert.doesNotMatch(loan(lakh("10") + 1n, old), /RBI/);
+  assert.doesNotMatch(loan(lakh("10"), Object.assign({}, D, { rbiCollateralFree: lakh("25") })), /April/); // a bank's own limit carries no date
+  assert.match(fact(M.pmegp(q({}), D), "Collateral"), /None under RBI rules, for a project up to ₹20 lakh/);
+});
+
+test("a saved ₹10 lakh limit is reported as out of date, other figures are not", () => {
+  const p = (l) => Object.assign({}, D, { rbiCollateralFree: l });
+  assert.match(M.rbiOutdated(p(M.parseParam("rbiCollateralFree", "10.0"))), /out of date: it is ₹20 lakh for loans sanctioned or renewed on or after 1 April 2026/);
+  assert.equal(M.rbiOutdated(D), "");
+  assert.equal(M.rbiOutdated(p(lakh("25"))), "");
+  assert.equal(M.rbiOutdated(p(null)), "");
 });
 
 test("CGTMSE: MSEs only, ceiling per borrower, trade and allied need confirming", () => {

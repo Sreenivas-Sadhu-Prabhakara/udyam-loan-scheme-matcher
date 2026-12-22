@@ -45,9 +45,13 @@
     </section>
 
     <div class="wrap">
+      <div class="note" id="stale" hidden>
+        <p id="stale-t"></p>
+        <button class="btn ghost" id="stale-fix" type="button">Use ₹20 lakh</button>
+      </div>
       <div class="cols calc">
         <section class="card wizard" aria-labelledby="wiz-h">
-          <h2 id="wiz-h">Your case</h2>
+          <h2 id="wiz-h" tabindex="-1">Your case</h2>
           <ol class="wsteps" aria-label="Steps">
             <li><button type="button" data-go="1">1 · Business</button></li>
             <li><button type="button" data-go="2">2 · Loan</button></li>
@@ -190,7 +194,7 @@
         <p>Schemes can be combined. A PMEGP or ordinary bank loan above the RBI collateral-free limit can sit under CGTMSE cover, so “Eligible” on two schemes is often one loan, not two.</p>
         <details class="assumptions">
           <summary>Assumptions &amp; limits</summary>
-          <p>Every limit and rate is editable under <em>Scheme limits and rates</em>, because the Government revises them. Defaults: MUDRA bands of ₹50,000, ₹5 lakh, ₹10 lakh and ₹20 lakh; CGTMSE guarantee ceiling ₹10 crore (it was ₹5 crore until 31 March 2025); RBI collateral-free limit for micro and small enterprise loans ₹10 lakh; PMEGP project cost up to ₹50 lakh (manufacturing) or ₹20 lakh (service), subsidy 15% / 25% (general, urban / rural) and 25% / 35% (special category), own contribution 10% / 5%; Stand-Up India ₹10 lakh to ₹1 crore, up to 85% of project cost.</p>
+          <p>Every limit and rate is editable under <em>Scheme limits and rates</em>, because the Government revises them. Defaults: MUDRA bands of ₹50,000, ₹5 lakh, ₹10 lakh and ₹20 lakh; CGTMSE guarantee ceiling ₹10 crore (it was ₹5 crore until 31 March 2025); RBI collateral-free limit for micro and small enterprise loans ₹20 lakh, for loans sanctioned or renewed on or after 1 April 2026 (₹10 lakh for a loan sanctioned before that and not renewed since; RBI directions of 9 February 2026, for scheduled commercial banks other than regional rural banks); PMEGP project cost up to ₹50 lakh (manufacturing) or ₹20 lakh (service), subsidy 15% / 25% (general, urban / rural) and 25% / 35% (special category), own contribution 10% / 5%; Stand-Up India ₹10 lakh to ₹1 crore, up to 85% of project cost.</p>
           <p>If you leave the project cost blank, it is taken as equal to the loan. For PMEGP, trading and farm-linked units are worked at the service ceiling. PMEGP subsidy and own contribution are worked on the project cost up to the scheme maximum; anything above it is ordinary bank finance.</p>
           <p>Stand-Up India is never shown as better than “Confirm”: the scheme was notified up to 31 March 2025, and the Union Budget 2025-26 announced a newer scheme for first-time women, SC and ST entrepreneurs. Ask the bank which one it is sanctioning under.</p>
           <p>Amounts are held as whole paise and compared exactly; limits are inclusive (a loan of exactly ₹10 lakh is in the Tarun band). Nothing you type leaves this browser; your answers are saved only in this browser's local storage.</p>

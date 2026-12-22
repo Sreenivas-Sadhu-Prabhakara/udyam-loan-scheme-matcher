@@ -8,6 +8,14 @@
   var CRORE = 1000000000n; // paise in ₹1 crore
   var BPS = 10000n;        // 100% in basis points
 
+  // RBI Master Direction on lending to MSMEs, para 4.1 and footnote 1 (amended 9 Feb 2026):
+  // no collateral on micro and small enterprise loans up to this limit. Newest first.
+  // https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11060
+  var RBI_LIMITS = [
+    { limit: 20n * LAKH, when: "for loans sanctioned or renewed on or after 1 April 2026" },
+    { limit: 10n * LAKH, when: "for loans sanctioned before 1 April 2026 and not renewed since" }
+  ];
+
   // Every scheme limit and rate is a parameter, editable in the UI, because the
   // Government revises them. Defaults are our understanding — check current rules.
   var DEFAULT_PARAMS = {
@@ -16,7 +24,7 @@
     mudraTarun: 10n * LAKH,       // Tarun: up to ₹10 lakh
     mudraTarunPlus: 20n * LAKH,   // Tarun Plus: up to ₹20 lakh (repaid-Tarun borrowers)
     cgtmseCeiling: 10n * CRORE,   // guarantee ceiling per borrower (₹5 crore until 31 Mar 2025)
-    rbiCollateralFree: 10n * LAKH, // RBI: no collateral on MSE loans up to this
+    rbiCollateralFree: RBI_LIMITS[0].limit, // see RBI_LIMITS
     pmegpMaxMfg: 50n * LAKH,      // PMEGP maximum project cost, manufacturing
     pmegpMaxSvc: 20n * LAKH,      // PMEGP maximum project cost, service / business
     pmegpGenUrban: 1500n,         // PMEGP subsidy, general category, urban
@@ -160,6 +168,19 @@
     return errs;
   }
 
+  // "₹20 lakh, for loans sanctioned or renewed on or after 1 April 2026": the date goes with a known figure only.
+  function rbiText(P) {
+    var r = RBI_LIMITS.filter(function (x) { return x.limit === P.rbiCollateralFree; })[0];
+    return formatScale(P.rbiCollateralFree) + (r ? ", " + r.when : "");
+  }
+  // A limit saved in the browser before the rule changed. Returns the message to show, or "".
+  function rbiOutdated(P) {
+    if (P.rbiCollateralFree !== RBI_LIMITS[1].limit) return "";
+    return "Your saved RBI collateral-free limit is " + formatScale(RBI_LIMITS[1].limit) + ". It is out of date: it is " +
+      formatScale(RBI_LIMITS[0].limit) + " " + RBI_LIMITS[0].when + ". Keep " + formatScale(RBI_LIMITS[1].limit) +
+      " only " + RBI_LIMITS[1].when + ".";
+  }
+
   // ---- the four schemes --------------------------------------------------
   // A check is { ok: true | false | null, text }. null = the tool cannot see the
   // condition; the user must confirm it. Any false -> "no"; else any null -> "confirm".
@@ -235,7 +256,7 @@
       : chk(false, formatScale(q.loan) + " is above the guarantee ceiling of " + formatScale(P.cgtmseCeiling) + " per borrower. The part above it needs collateral."));
 
     var collateral = "No collateral and no third-party guarantee on the covered loan. Assets bought with the loan stay charged to the lender.";
-    if (q.loan <= P.rbiCollateralFree) collateral += " At this size RBI already tells banks not to take collateral on MSE loans (up to " + formatScale(P.rbiCollateralFree) + ").";
+    if (q.loan <= P.rbiCollateralFree) collateral += " At this size RBI already tells banks not to take collateral on MSE loans (up to " + rbiText(P) + ").";
 
     var docs = ["kyc", "udyam", "bizaddr", "bank", "licences", "plan"];
     if (q.purpose !== "wc") docs.push("quotes");
@@ -316,8 +337,8 @@
         { k: "Subsidy", v: formatRupees(f.subsidy) + " — " + formatPct(f.rate) + " of " + formatScale(f.eligibleCost) + " (" + cat + ", " + area + "). It is held in a deposit for a lock-in period, then adjusted against the loan." },
         { k: "Your own contribution", v: formatRupees(f.own) + " — " + formatPct(f.ownRate) + " of the project cost. Bank loan " + formatRupees(f.bankLoan) + "; left to repay after subsidy " + formatRupees(f.netLoan) + ", plus interest." },
         { k: "Collateral", v: f.cost <= P.rbiCollateralFree
-          ? "None for a project up to " + formatScale(P.rbiCollateralFree) + ", under RBI rules."
-          : "No collateral up to " + formatScale(P.rbiCollateralFree) + " under RBI rules. Above that, ask the bank to use CGTMSE cover instead of collateral." },
+          ? "None under RBI rules, for a project up to " + rbiText(P) + "."
+          : "No collateral under RBI rules up to " + rbiText(P) + ". Above that, ask the bank to use CGTMSE cover instead of collateral." },
         { k: "Where to apply", v: "Online on the PMEGP e-portal of KVIC. The application goes through KVIC, the State Khadi Board or the District Industries Centre to the bank you choose." }
       ],
       docs: docs
@@ -437,7 +458,7 @@
   }
 
   var api = {
-    LAKH: LAKH, CRORE: CRORE, DEFAULT_PARAMS: DEFAULT_PARAMS, PARAM_META: PARAM_META, DOCS: DOCS,
+    LAKH: LAKH, CRORE: CRORE, DEFAULT_PARAMS: DEFAULT_PARAMS, RBI_LIMITS: RBI_LIMITS, rbiOutdated: rbiOutdated, PARAM_META: PARAM_META, DOCS: DOCS,
     parseRupees: parseRupees, parseLakh: parseLakh, parsePct: parsePct, divRound: divRound,
     formatRupees: formatRupees, formatScale: formatScale, formatPct: formatPct,
     paramString: paramString, parseParam: parseParam,

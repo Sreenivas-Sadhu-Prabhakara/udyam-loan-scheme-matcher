@@ -45,7 +45,7 @@ them, and would otherwise pay a middleman to find out.
 | Udyam Registration (MSMED Act, 2006) | takes your Udyam category as an input; MUDRA and CGTMSE are closed to medium enterprises; tells an unregistered unit to register first |
 | Pradhan Mantri MUDRA Yojana (PMMY) | bands Shishu ≤ ₹50,000, Kishore ≤ ₹5 lakh, Tarun ≤ ₹10 lakh, Tarun Plus ≤ ₹20 lakh (only for borrowers who repaid a Tarun loan); non-farm micro and small units plus activities allied to agriculture; no collateral (lender covered by CGFMU) |
 | Credit Guarantee Scheme for Micro and Small Enterprises (CGTMSE) | guarantee on a bank loan up to a ceiling per borrower (default ₹10 crore; ₹5 crore until 31 March 2025); micro and small enterprises only; no collateral or third-party guarantee on the covered loan; trade and farm-linked loans marked Confirm |
-| RBI Master Direction on lending to the MSME sector | banks not to take collateral on micro and small enterprise loans up to ₹10 lakh (parameter) |
+| RBI Master Direction on lending to the MSME sector | scheduled commercial banks other than regional rural banks not to take collateral on micro and small enterprise loans up to **₹20 lakh** (parameter), for loans sanctioned or renewed on or after 1 April 2026; ₹10 lakh for a loan sanctioned before that and not renewed since. Source: [RBI Master Direction, para 4.1 and footnote 1, as amended 9 February 2026](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11060), read 22 December 2026 |
 | Prime Minister's Employment Generation Programme (PMEGP) | new units only, with capital expenditure; project cost up to ₹50 lakh (manufacturing) / ₹20 lakh (service or business); subsidy 15% urban / 25% rural (general) and 25% / 35% (special category); own contribution 10% / 5%; class VIII pass above ₹10 lakh (manufacturing) / ₹5 lakh (service) |
 | Stand-Up India | SC, ST or women entrepreneurs; greenfield unit; loan ₹10 lakh to ₹1 crore, up to 85% of project cost; collateral or CGFSIL guarantee as the bank decides; always shown as Confirm at best (see below) |
 
@@ -80,6 +80,8 @@ floats are used for money.
   lender decides on your credit record, your project and its own policy.
 - **Every limit and rate is editable** because the Government revises them. The defaults are our
   understanding as of 2026; **check current rules** with the bank or the scheme office.
+- **Limits you saved earlier are never changed for you.** If this browser still holds the old RBI
+  limit of ₹10 lakh, the page says so and offers one button to take the ₹20 lakh figure.
 - **Stand-Up India is never shown as better than Confirm.** The scheme was notified up to
   31 March 2025, and the Union Budget 2025-26 announced a newer scheme for first-time women, SC
   and ST entrepreneurs. The tool does not know which one a bank is sanctioning under today.
