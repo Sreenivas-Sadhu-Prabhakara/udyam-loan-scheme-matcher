@@ -16,6 +16,13 @@
     { limit: 10n * LAKH, when: "for loans sanctioned before 1 April 2026 and not renewed since" }
   ];
 
+  // CGTMSE scheme document CGS-I, updated as on 1 Apr 2025, para 4: the ceiling is for banks; other lenders are
+  // capped lower, and trade has the same ceiling as other activities. https://www.cgtmse.in/
+  var CG_LENDERS = " That is the figure for public, private and foreign banks. It stops at ₹2 crore at a small finance bank, regional rural bank, co-operative bank or state financial institution, and at ₹50 lakh at a microfinance institution. An NBFC comes under a separate scheme: ask it for its ceiling.";
+  // Rajya Sabha answer of 3 Aug 2026 (further subsidy depends on approval to continue the scheme) and PIB release
+  // of 28 Oct 2026 (₹1,000 crore subsidy released). No approval order was found on 22 Dec 2026.
+  var PMEGP_PERIOD = " The last approval we found for PMEGP runs to 31 March 2026. Subsidy was still being released on 28 October 2026, but ask KVIC or the District Industries Centre whether new applications will get it before you count on it.";
+
   // Every scheme limit and rate is a parameter, editable in the UI, because the
   // Government revises them. Defaults are our understanding — check current rules.
   var DEFAULT_PARAMS = {
@@ -23,7 +30,7 @@
     mudraKishore: 5n * LAKH,      // Kishore: up to ₹5 lakh
     mudraTarun: 10n * LAKH,       // Tarun: up to ₹10 lakh
     mudraTarunPlus: 20n * LAKH,   // Tarun Plus: up to ₹20 lakh (repaid-Tarun borrowers)
-    cgtmseCeiling: 10n * CRORE,   // guarantee ceiling per borrower (₹5 crore until 31 Mar 2025)
+    cgtmseCeiling: 10n * CRORE,   // guarantee ceiling per borrower (₹5 crore until 31 Mar 2025); other lenders: CG_LENDERS
     rbiCollateralFree: RBI_LIMITS[0].limit, // see RBI_LIMITS
     pmegpMaxMfg: 50n * LAKH,      // PMEGP maximum project cost, manufacturing
     pmegpMaxSvc: 20n * LAKH,      // PMEGP maximum project cost, service / business
@@ -171,7 +178,8 @@
   // "₹20 lakh, for loans sanctioned or renewed on or after 1 April 2026": the date goes with a known figure only.
   function rbiText(P) {
     var r = RBI_LIMITS.filter(function (x) { return x.limit === P.rbiCollateralFree; })[0];
-    return formatScale(P.rbiCollateralFree) + (r ? ", " + r.when : "");
+    return formatScale(P.rbiCollateralFree) + (r ? ", " + r.when : "") +
+      (r === RBI_LIMITS[1] ? "; for a loan sanctioned now it is " + formatScale(RBI_LIMITS[0].limit) : "") + "; the rule binds commercial banks, not regional rural banks";
   }
   // A limit saved in the browser before the rule changed. Returns the message to show, or "".
   function rbiOutdated(P) {
@@ -214,7 +222,7 @@
     else if (q.sector === "allied") checks.push(chk(true, "Activities allied to agriculture (dairy, poultry, fishery, beekeeping, food processing) are covered."));
     else checks.push(chk(true, "Manufacturing, trading and services are all covered."));
 
-    if (tier === null) checks.push(chk(false, formatScale(q.loan) + " is above the MUDRA ceiling of " + formatScale(P.mudraTarunPlus) + "."));
+    if (tier === null) checks.push(chk(false, formatRupees(q.loan) + " is above the MUDRA ceiling of " + formatScale(P.mudraTarunPlus) + "."));
     else if (tier === "Tarun Plus" && !q.tarunRepaid) {
       checks.push(chk(false, "Above " + formatScale(P.mudraTarun) + " needs Tarun Plus, which is only for borrowers who have repaid an earlier Tarun loan in full."));
     } else checks.push(chk(true, formatScale(q.loan) + " falls in the " + tier + " band (up to " + formatScale(capOf[tier]) + ")."));
@@ -248,12 +256,12 @@
 
     if (q.sector === "farming") checks.push(chk(false, "Agriculture loans are not covered by CGTMSE."));
     else if (q.sector === "allied") checks.push(chk(null, "Covered only if the bank books the loan as an MSE loan (for example a food or agro-processing unit), not as an agriculture loan. Confirm with the bank."));
-    else if (q.sector === "trading") checks.push(chk(null, "Retail and wholesale trade are covered, but a lower ceiling may apply to trade loans. Check current rules with the bank."));
+    else if (q.sector === "trading") checks.push(chk(true, "Retail and wholesale trade are covered, with the same ceiling as other activities."));
     else checks.push(chk(true, "Manufacturing and services are covered."));
 
     checks.push(q.loan <= P.cgtmseCeiling
-      ? chk(true, formatScale(q.loan) + " is within the guarantee ceiling of " + formatScale(P.cgtmseCeiling) + " per borrower.")
-      : chk(false, formatScale(q.loan) + " is above the guarantee ceiling of " + formatScale(P.cgtmseCeiling) + " per borrower. The part above it needs collateral."));
+      ? chk(true, formatScale(q.loan) + " is within the guarantee ceiling of " + formatScale(P.cgtmseCeiling) + " per borrower at a public, private or foreign bank. Other lenders have lower ceilings: see Limit.")
+      : chk(false, formatRupees(q.loan) + " is above the guarantee ceiling of " + formatScale(P.cgtmseCeiling) + " per borrower. The part above it needs collateral."));
 
     var collateral = "No collateral and no third-party guarantee on the covered loan. Assets bought with the loan stay charged to the lender.";
     if (q.loan <= P.rbiCollateralFree) collateral += " At this size RBI already tells banks not to take collateral on MSE loans (up to " + rbiText(P) + ").";
@@ -267,7 +275,7 @@
       what: "Not a loan but a guarantee on your bank loan, so the bank need not ask you for collateral.",
       status: statusOf(checks), checks: checks, subsidy: 0n, collateralFree: true,
       facts: [
-        { k: "Limit", v: "Guarantee on term loans and working capital up to " + formatScale(P.cgtmseCeiling) + " per borrower." },
+        { k: "Limit", v: "Guarantee on term loans and working capital up to " + formatScale(P.cgtmseCeiling) + " per borrower." + CG_LENDERS },
         { k: "Subsidy", v: "None. The lender pays a yearly guarantee fee and may pass it on to you — ask what it will cost." },
         { k: "Your own contribution", v: "The lender's normal margin." },
         { k: "Collateral", v: collateral },
@@ -321,6 +329,9 @@
 
     if (f.aboveCap > 0n) checks.push(chk(true, "Project cost is above the PMEGP maximum of " + formatScale(f.cap) + ". Subsidy is worked on " + formatScale(f.cap) + "; the bank may fund the remaining " + formatScale(f.aboveCap) + " without subsidy."));
 
+    // The RBI limit is on the loan, not the project cost. Above the PMEGP maximum the bank may lend more than f.bankLoan.
+    var borrowed = f.aboveCap > 0n && q.loan > f.bankLoan ? q.loan : f.bankLoan, noCollateral = borrowed <= P.rbiCollateralFree;
+
     var area = q.rural ? "rural" : "urban", cat = f.special ? "special category" : "general category";
     var docs = ["kyc", "udyam", "bizaddr", "plan", "quotes", "bank", "licences", "edp"];
     if (q.scst || q.otherSpecial) docs.push("category");
@@ -331,14 +342,14 @@
       id: "pmegp", short: "PMEGP", name: "Prime Minister's Employment Generation Programme (PMEGP)",
       what: "A bank loan for a new unit with a Government subsidy (margin money) that reduces what you repay.",
       status: statusOf(checks), checks: checks, figures: f,
-      subsidy: f.subsidy, collateralFree: f.cost <= P.rbiCollateralFree,
+      subsidy: f.subsidy, collateralFree: noCollateral,
       facts: [
         { k: "Limit", v: "Project cost up to " + formatScale(P.pmegpMaxMfg) + " for manufacturing and " + formatScale(P.pmegpMaxSvc) + " for service or business units." },
-        { k: "Subsidy", v: formatRupees(f.subsidy) + " — " + formatPct(f.rate) + " of " + formatScale(f.eligibleCost) + " (" + cat + ", " + area + "). It is held in a deposit for a lock-in period, then adjusted against the loan." },
+        { k: "Subsidy", v: formatRupees(f.subsidy) + " — " + formatPct(f.rate) + " of " + formatScale(f.eligibleCost) + " (" + cat + ", " + area + "). It is held in a deposit for a lock-in period, then adjusted against the loan." + PMEGP_PERIOD },
         { k: "Your own contribution", v: formatRupees(f.own) + " — " + formatPct(f.ownRate) + " of the project cost. Bank loan " + formatRupees(f.bankLoan) + "; left to repay after subsidy " + formatRupees(f.netLoan) + ", plus interest." },
-        { k: "Collateral", v: f.cost <= P.rbiCollateralFree
-          ? "None under RBI rules, for a project up to " + rbiText(P) + "."
-          : "No collateral under RBI rules up to " + rbiText(P) + ". Above that, ask the bank to use CGTMSE cover instead of collateral." },
+        { k: "Collateral", v: noCollateral
+          ? "None under RBI rules: your bank loan of " + formatRupees(borrowed) + " is within the limit (" + rbiText(P) + ")."
+          : "Your bank loan of " + formatRupees(borrowed) + " is above the RBI collateral-free limit (" + rbiText(P) + "). Ask the bank to use CGTMSE cover instead of collateral." },
         { k: "Where to apply", v: "Online on the PMEGP e-portal of KVIC. The application goes through KVIC, the State Khadi Board or the District Industries Centre to the bank you choose." }
       ],
       docs: docs
@@ -360,8 +371,8 @@
       ? chk(false, "Crop cultivation is not covered; only activities allied to agriculture are.")
       : chk(true, "Manufacturing, services, trading and activities allied to agriculture are covered."));
 
-    if (q.loan < P.suiMin) checks.push(chk(false, formatScale(q.loan) + " is below the smallest Stand-Up India loan of " + formatScale(P.suiMin) + ". Look at MUDRA for this size."));
-    else if (q.loan > P.suiMax) checks.push(chk(false, formatScale(q.loan) + " is above the largest Stand-Up India loan of " + formatScale(P.suiMax) + "."));
+    if (q.loan < P.suiMin) checks.push(chk(false, formatRupees(q.loan) + " is below the smallest Stand-Up India loan of " + formatScale(P.suiMin) + ". Look at MUDRA for this size."));
+    else if (q.loan > P.suiMax) checks.push(chk(false, formatRupees(q.loan) + " is above the largest Stand-Up India loan of " + formatScale(P.suiMax) + "."));
     else checks.push(chk(true, formatScale(q.loan) + " is within the " + formatScale(P.suiMin) + " to " + formatScale(P.suiMax) + " band."));
 
     var maxLoan = cost * P.suiLoanShare / BPS; // rounded down: the loan must not exceed it

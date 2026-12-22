@@ -44,9 +44,9 @@ them, and would otherwise pay a middleman to find out.
 |---|---|
 | Udyam Registration (MSMED Act, 2006) | takes your Udyam category as an input; MUDRA and CGTMSE are closed to medium enterprises; tells an unregistered unit to register first |
 | Pradhan Mantri MUDRA Yojana (PMMY) | bands Shishu ≤ ₹50,000, Kishore ≤ ₹5 lakh, Tarun ≤ ₹10 lakh, Tarun Plus ≤ ₹20 lakh (only for borrowers who repaid a Tarun loan); non-farm micro and small units plus activities allied to agriculture; no collateral (lender covered by CGFMU) |
-| Credit Guarantee Scheme for Micro and Small Enterprises (CGTMSE) | guarantee on a bank loan up to a ceiling per borrower (default ₹10 crore; ₹5 crore until 31 March 2025); micro and small enterprises only; no collateral or third-party guarantee on the covered loan; trade and farm-linked loans marked Confirm |
+| Credit Guarantee Scheme for Micro and Small Enterprises (CGTMSE) | guarantee on a bank loan up to a ceiling per borrower (default ₹10 crore at public, private and foreign banks; ₹5 crore until 31 March 2025; the result names the lower caps of ₹2 crore at small finance, regional rural and co-operative banks and ₹50 lakh at microfinance institutions); micro and small enterprises only; no collateral or third-party guarantee on the covered loan; trade at the same ceiling; farm-linked loans marked Confirm. Source: [CGTMSE scheme document CGS-I, updated as on 1 April 2025](https://www.cgtmse.in/Default/ViewFile/?id=1743176302611_CGTMSE+-+Scheme+Document+CGS+I_updated+as+on+Apr+1+2025.pdf&path=Page), para 4, read 22 December 2026 |
 | RBI Master Direction on lending to the MSME sector | scheduled commercial banks other than regional rural banks not to take collateral on micro and small enterprise loans up to **₹20 lakh** (parameter), for loans sanctioned or renewed on or after 1 April 2026; ₹10 lakh for a loan sanctioned before that and not renewed since. Source: [RBI Master Direction, para 4.1 and footnote 1, as amended 9 February 2026](https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11060), read 22 December 2026 |
-| Prime Minister's Employment Generation Programme (PMEGP) | new units only, with capital expenditure; project cost up to ₹50 lakh (manufacturing) / ₹20 lakh (service or business); subsidy 15% urban / 25% rural (general) and 25% / 35% (special category); own contribution 10% / 5%; class VIII pass above ₹10 lakh (manufacturing) / ₹5 lakh (service) |
+| Prime Minister's Employment Generation Programme (PMEGP) | new units only, with capital expenditure; project cost up to ₹50 lakh (manufacturing) / ₹20 lakh (service or business); subsidy 15% urban / 25% rural (general) and 25% / 35% (special category); own contribution 10% / 5%; class VIII pass above ₹10 lakh (manufacturing) / ₹5 lakh (service); collateral judged on the bank loan, not the project cost |
 | Stand-Up India | SC, ST or women entrepreneurs; greenfield unit; loan ₹10 lakh to ₹1 crore, up to 85% of project cost; collateral or CGFSIL guarantee as the bank decides; always shown as Confirm at best (see below) |
 
 Every amount and rate in the table is an editable parameter in the page, under
@@ -85,6 +85,12 @@ floats are used for money.
 - **Stand-Up India is never shown as better than Confirm.** The scheme was notified up to
   31 March 2025, and the Union Budget 2025-26 announced a newer scheme for first-time women, SC
   and ST entrepreneurs. The tool does not know which one a bank is sanctioning under today.
+- **PMEGP may not pay subsidy on a new application.** The last approval we found runs to 31 March 2026.
+  On 3 August 2026 the Government told the Rajya Sabha that further subsidy depended on approval to
+  continue the scheme ([report](https://kashmirlife.net/pmegp-subsidy-release-put-on-hold-pending-scheme-extension-approval-jammu-kashmir-had-1-46-lakh-beneficiaries-centre-446210/));
+  on 28 October 2026 it released ₹1,000 crore ([DD News](https://ddnews.gov.in/en/jitan-ram-manjhi-releases-%e2%82%b91000-crore-pmegp-subsidy-to-support-11333-new-micro-enterprises/)).
+  We found no approval order as of 22 December 2026. The result says so beside the subsidy.
+- The CGTMSE ceiling is **not picked by lender**, and the cap for NBFCs is not stated: ask the NBFC.
 - It covers **only these four schemes**. It does not cover PM Vishwakarma, PM SVANidhi, the
   Kisan Credit Card, State subsidy schemes, or ordinary bank and NBFC loans. A crop farmer is
   told plainly that none of the four fits.
@@ -92,9 +98,9 @@ floats are used for money.
   percentages; these change by lender, slab and year.
 - **Simplifications made in this build** (reasonable calls, noted here):
   - Sector is one of five choices. A unit doing more than one should run its main activity.
-  - Trading and farm-linked units are marked **Confirm** for PMEGP and CGTMSE instead of a
-    guess, because the rules turn on details the tool cannot see (the PMEGP negative list, how
-    the bank classifies the loan, the ceiling for trade loans).
+  - Trading units are marked **Confirm** for PMEGP, and farm-linked units for PMEGP and CGTMSE,
+    instead of a guess, because the rules turn on details the tool cannot see (the PMEGP negative
+    list, how the bank classifies the loan).
   - If the project cost is left blank it is taken as equal to the loan.
   - For PMEGP, trading and farm-linked units are worked at the service ceiling. Subsidy and own
     contribution are worked on the project cost up to the scheme maximum; the part above it is

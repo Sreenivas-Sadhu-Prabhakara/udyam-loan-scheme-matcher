@@ -135,11 +135,20 @@ test("PMEGP: class VIII is needed only above the threshold", () => {
   assert.ok(!M.pmegp(q({}), D).docs.includes("education"));
 });
 
-test("PMEGP: collateral-free only within the RBI limit", () => {
+test("PMEGP: collateral-free when the bank loan, not the project cost, is within the RBI limit", () => {
   assert.equal(M.pmegp(q({}), D).collateralFree, true);
   assert.equal(M.pmegp(q({ loan: lakh("11"), projectCost: lakh("12") }), D).collateralFree, true); // was false at ₹10 lakh
   assert.equal(M.pmegp(q({ loan: lakh("19"), projectCost: lakh("20") }), D).collateralFree, true);
-  assert.equal(M.pmegp(q({ loan: lakh("19"), projectCost: lakh("20") + 1n }), D).collateralFree, false);
+  const at = (o) => M.pmegp(q(o), D);
+  // general category pays 10%: a ₹21 lakh project is a ₹18.9 lakh bank loan
+  assert.equal(at({ loan: rs("1890000"), projectCost: lakh("21") }).collateralFree, true);
+  assert.match(fact(at({ loan: rs("1890000"), projectCost: lakh("21") }), "Collateral"), /^None under RBI rules: your bank loan of ₹18,90,000 is within the limit \(₹20 lakh/);
+  // woman, 5% own share: ₹21,05,263.15 project = ₹19,99,999.99 loan; ₹21,05,263.17 = ₹20,00,000.01
+  assert.equal(at({ woman: true, loan: lakh("19"), projectCost: rs("2105263.15") }).collateralFree, true);
+  assert.equal(at({ woman: true, loan: lakh("19"), projectCost: rs("2105263.17") }).collateralFree, false);
+  assert.match(fact(at({ loan: lakh("27"), projectCost: lakh("30") }), "Collateral"), /Your bank loan of ₹27,00,000 is above the RBI collateral-free limit \(₹20 lakh/);
+  // service cap ₹20 lakh: the PMEGP part is ₹18 lakh, but the whole borrowing is ₹25 lakh
+  assert.equal(at({ sector: "services", loan: lakh("25"), projectCost: lakh("30") }).collateralFree, false);
 });
 
 const fact = (r, k) => r.facts.find((f) => f.k === k).v;
@@ -153,7 +162,9 @@ test("RBI limit: ₹20 lakh from 1 April 2026, ₹10 lakh for loans sanctioned e
   assert.match(loan(lakh("10"), old), /up to ₹10 lakh, for loans sanctioned before 1 April 2026 and not renewed since/);
   assert.doesNotMatch(loan(lakh("10") + 1n, old), /RBI/);
   assert.doesNotMatch(loan(lakh("10"), Object.assign({}, D, { rbiCollateralFree: lakh("25") })), /April/); // a bank's own limit carries no date
-  assert.match(fact(M.pmegp(q({}), D), "Collateral"), /None under RBI rules, for a project up to ₹20 lakh/);
+  assert.match(fact(M.pmegp(q({}), D), "Collateral"), /None under RBI rules: .*₹20 lakh, .*not regional rural banks/);
+  // someone who kept the old figure still sees the limit for a new loan beside it
+  assert.match(fact(M.pmegp(q({ loan: rs("1890000"), projectCost: lakh("21") }), old), "Collateral"), /₹10 lakh, .*for a loan sanctioned now it is ₹20 lakh/);
 });
 
 test("a saved ₹10 lakh limit is reported as out of date, other figures are not", () => {
@@ -164,11 +175,28 @@ test("a saved ₹10 lakh limit is reported as out of date, other figures are not
   assert.equal(M.rbiOutdated(p(null)), "");
 });
 
-test("CGTMSE: MSEs only, ceiling per borrower, trade and allied need confirming", () => {
+test("CGTMSE: the lower caps of other lenders are named beside the bank ceiling", () => {
+  const r = M.cgtmse(q({ udyam: "small", loan: 3n * M.CRORE, projectCost: 0n }), D);
+  assert.match(fact(r, "Limit"), /₹2 crore at a small finance bank, regional rural bank, co-operative bank.*₹50 lakh at a microfinance/);
+  assert.ok(r.checks.some((c) => /₹3 crore is within .* at a public, private or foreign bank/.test(c.text)));
+});
+
+test("PMEGP: the subsidy line says how far the scheme is approved", () => {
+  assert.match(fact(M.pmegp(q({}), D), "Subsidy"), /last approval we found for PMEGP runs to 31 March 2026.*28 October 2026.*before you count on it/);
+});
+
+test("an amount just past a limit is not rounded back to the limit", () => {
+  const bad = (r) => r.checks.filter((c) => c.ok === false).map((c) => c.text).join(" ");
+  assert.match(bad(M.mudra(q({ loan: rs("2000001"), projectCost: 0n }), D)), /₹20,00,001 is above the MUDRA ceiling/);
+  assert.match(bad(M.cgtmse(q({ loan: 10n * M.CRORE + 100n, projectCost: 0n }), D)), /₹10,00,00,001 is above/);
+  assert.match(bad(M.standup(q({ woman: true, loan: rs("999999"), projectCost: 0n }), D)), /₹9,99,999 is below/);
+});
+
+test("CGTMSE: MSEs only, ceiling per borrower, trade covered, allied needs confirming", () => {
   assert.equal(M.cgtmse(q({}), D).status, "eligible");
   assert.equal(M.cgtmse(q({ udyam: "medium" }), D).status, "no");
   assert.equal(M.cgtmse(q({ sector: "farming" }), D).status, "no");
-  assert.equal(M.cgtmse(q({ sector: "trading" }), D).status, "confirm");
+  assert.equal(M.cgtmse(q({ sector: "trading" }), D).status, "eligible");
   assert.equal(M.cgtmse(q({ sector: "allied" }), D).status, "confirm");
   assert.equal(M.cgtmse(q({ loan: 10n * M.CRORE, projectCost: 0n }), D).status, "eligible");
   assert.equal(M.cgtmse(q({ loan: 10n * M.CRORE + 1n, projectCost: 0n }), D).status, "no");
@@ -216,7 +244,7 @@ test("ranking: eligible first, then subsidy, then collateral-free", () => {
 });
 
 test("ranking: a confirm ranks below an eligible, above a no", () => {
-  const out = M.match(q({ udyam: "small", stage: "existing", sector: "trading", purpose: "wc", loan: lakh("3"), projectCost: 0n }), D);
+  const out = M.match(q({ udyam: "small", stage: "existing", sector: "allied", purpose: "wc", loan: lakh("3"), projectCost: 0n }), D);
   assert.deepEqual(ids(out), ["mudra", "cgtmse", "pmegp", "standup"]);
   assert.deepEqual(out.results.map((r) => r.status), ["eligible", "confirm", "no", "no"]);
   assert.equal(by(out, "mudra").tier, "Kishore");
